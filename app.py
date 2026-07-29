@@ -15,6 +15,19 @@ st.set_page_config(
 # Custom styling
 st.markdown("""
 <style>
+    .attribution-header {
+        font-size: 0.95rem;
+        color: #555555;
+        margin-bottom: 0.5rem;
+    }
+    .attribution-header a {
+        color: #1f77b4;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .attribution-header a:hover {
+        text-decoration: underline;
+    }
     .header-style {
         font-size: 2rem;
         font-weight: bold;
@@ -47,6 +60,12 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
+# Top attribution line
+st.markdown(
+    '<div class="attribution-header">Made by Christos Visvardis &nbsp;|&nbsp; <a href="https://visvardis.com/" target="_blank">visvardis.com ↗</a></div>', 
+    unsafe_allow_html=True
+)
 
 # App title and description
 st.markdown('<div class="header-style">Simple LTV Prediction Model</div>', unsafe_allow_html=True)
