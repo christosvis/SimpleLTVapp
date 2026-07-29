@@ -16,9 +16,12 @@ st.set_page_config(
 st.markdown("""
 <style>
     .attribution-header {
-        font-size: 0.95rem;
-        color: #555555;
+        font-size: 1rem;
         margin-bottom: 0.5rem;
+    }
+    .attribution-text {
+        color: var(--text-color);
+        opacity: 0.65;
     }
     .attribution-header a {
         color: #1f77b4;
@@ -43,27 +46,35 @@ st.markdown("""
         border-radius: 0.5rem;
         background-color: #f0f2f6;
         margin-bottom: 1rem;
+        color: #31333F; /* Ensuring contrast on light gray box */
+    }
+    /* Dark mode override for info-box text */
+    @media (prefers-color-scheme: dark) {
+        .info-box {
+            background-color: #262730;
+            color: #FAFAFA;
+        }
     }
     .output-box {
         padding: 1rem;
         border-radius: 0.5rem;
         background-color: #e6f3ff;
         margin: 1rem 0;
+        color: #31333F; /* Ensuring contrast on light blue box */
     }
-    .green-highlight {
-        color: green;
-        font-weight: bold;
-    }
-    .yellow-highlight {
-        color: #d4ac0d;
-        font-weight: bold;
+    /* Dark mode override for output-box text */
+    @media (prefers-color-scheme: dark) {
+        .output-box {
+            background-color: #1a2835;
+            color: #FAFAFA;
+        }
     }
 </style>
 """, unsafe_allow_html=True)
 
 # Top attribution line
 st.markdown(
-    '<div class="attribution-header">Made by Christos Visvardis &nbsp;|&nbsp; <a href="https://visvardis.com/" target="_blank">visvardis.com ↗</a></div>', 
+    '<div class="attribution-header"><span class="attribution-text">Made by Christos Visvardis &nbsp;|&nbsp; </span><a href="https://visvardis.com/" target="_blank">visvardis.com ↗</a></div>', 
     unsafe_allow_html=True
 )
 
